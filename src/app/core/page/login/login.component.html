@@ -1,0 +1,78 @@
+<section class="mt-24 py-10">
+    <div class="container">
+        <!-- debounc  -->
+        <div>
+            <div class="flex items-center justify-center">
+                <img src="images/freshcart-logo.svg" alt="login">
+            
+            </div>
+            <h1 class="text-3xl font-semibold text-center text-main">    Login Now :</h1>
+        </div>
+        <form class="bg-slate-50 md:w-1/2 mx-auto mt-10 p-10 shadow-lg border" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="email" class="block mb-2 text-sm font-medium text-gray-900">User Email</label>
+                <input type="text" formControlName="email" id="email" class="bg-gray-50 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+                @if(emailControl?.errors && emailControl?.touched ){
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 " role="alert">
+                      <span class="sr-only">Danger</span>
+                      <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+            
+            
+                          @if(emailControl?.getError('required') && emailControl?.touched){
+                          <li>Email is required</li>
+                          }@else if (emailControl?.getError('email') && emailControl?.touched) {
+                          <li>Email is not valid</li>
+            
+                          }
+            
+            
+            
+            
+                        </ul>
+                      </div>
+                    </div>
+                    }
+            </div>
+            <div class="mb-3">
+                <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+                <input type="password" formControlName="password" id="password" class="bg-gray-50 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5">
+          @if (passwordControl?.errors && passwordControl?.touched) {
+            <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 " role="alert">
+                <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if (passwordControl?.getError('required') && passwordControl?.touched) {
+                                <li>Password is required</li>
+                            }@else if(passwordControl?.getError('minlength') && passwordControl?.touched) {
+                                <li>Password must be at least 6 characters</li>
+                            }
+                      </ul>
+                    </div>
+                </div>
+          }
+            </div>
+            <div class="flex items-center justify-between">
+                <a role="button" class="text-sm text-green-600 hover:underline" [href]="['/forget-password']">Forget Password ?</a>
+                <button type="submit" class="text-white bg-green-600 rounded-md  px-5 py-2.5 text-center">
+                    Sign in
+                </button>
+            </div>
+            
+      @if(sussessRegister){
+        <p class="bg-green-500 p-3 text-center text-white mt-2"> Susses </p>
+  
+        }
+  
+        @if(falidRegister){
+        <p class="bg-red-500 p-3 text-center text-white mt-2"> {{falidRegister}} </p>
+  
+        }
+            <div class="text-center mt-5">
+                <p class="text-sm text-gray-900">Don't have an account ? <a class="text-green-600 underline font-bold">
+                    Register Now
+                </a></p>
+            </div>
+        </form>
+    </div>
+</section>

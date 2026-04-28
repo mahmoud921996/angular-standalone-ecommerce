@@ -1,0 +1,145 @@
+<nav class="bg-gray-100 border-gray-200  shadow-lg fixed top-0 left-0 right-0 z-[60]">
+  <div class="max-w-screen-2xl flex flex-wrap items-center justify-between mx-auto px-4 py-2">
+    <a routerLink="/home" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="images/freshcart-logo.svg" alt="">
+    </a>
+    <button (click)="toggleNavbar(navbarDefault)" type="button"
+      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 -400 -gray-700 -gray-600"
+      aria-controls="navbar-default" aria-expanded="false">
+      <span class="sr-only">Open main menu</span>
+      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M1 1h15M1 7h15M1 13h15" />
+      </svg>
+    </button>
+    <div class="hidden w-full md:flex items-center flex-grow md:w-auto" #navbarDefault>
+
+      @if(isAuth){
+
+      <ul
+        class="capitalize flex flex-col p-4 pb-0 md:p-0 mt-4   border-b-0 border border-gray-100 rounded-t-lg  md:flex-row md:space-x-2 rtl:space-x-reverse md:mt-0 md:border-0 ">
+        <li >
+          <a routerLink="/home" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">home</a>
+        </li>
+
+
+
+
+        <li>
+          <a routerLink="/products" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">products</a>
+        </li>
+
+        <li>
+          <a routerLink="/categories" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">categories</a>
+        </li>
+
+        <li>
+          <a routerLink="/brands" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">brands</a>
+        </li>
+
+
+
+
+      </ul>
+
+      }
+
+
+
+
+      <ul
+        class="capitalize md:ms-auto gap-2 md:gap-0 flex flex-col p-4 md:text-center md:p-0 mt-0 md:items-center border border-gray-100 border-t-0 rounded-b-lg   md:flex-row  rtl:space-x-reverse md:mt-0 md:border-0 ">
+
+
+
+
+        @if(!isAuth){
+        <li>
+          <a routerLink="/login" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">login</a>
+        </li>
+
+        <li>
+          <a routerLink="/register" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold  "
+            aria-current="page">register</a>
+        </li>
+        }@else {
+
+          <li>
+            <a routerLink="/allorders" routerLinkActive="!text-main"
+              class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold relative "
+              aria-current="page"><i class="fa-solid fa-truck-fast text-[25px]"></i>
+
+              <span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-lg absolute top-[50%] left-0 ">{{ordersNumber}}</span>
+
+            </a>
+          </li>
+
+
+          <li>
+            <a routerLink="/wishlist" routerLinkActive="!text-[red]"
+              class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold relative "
+              aria-current="page"><i class="fa-solid fa-heart text-[25px]"></i>
+              <span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-lg absolute top-[50%] left-0 "> {{wishListNumber}}  </span>
+
+            </a>
+          </li>
+
+
+        <li>
+          <a routerLink="/cart" routerLinkActive="!text-main"
+            class="block py-2 px-3 text-gray-700  rounded-sm md:bg-transparent transition-all font-bold relative "
+            aria-current="page"><i class="fa fa-shopping-cart text-[25px]"></i>
+            <span class="bg-green-500 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-lg absolute top-[50%] left-0 "> {{cartNumber}}  </span>
+
+          </a>
+        </li>
+
+
+        <li class="relative text-center">
+
+<button   class="flex items-center text-sm pe-1 font-medium text-gray-900 rounded-full hover:text-main dark:hover:text-main transition-all md:me-0 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-white" type="button">
+  <span class="sr-only">Open user menu</span>
+  <i class="fa-solid fa-user text-[25px]"></i>
+  <p class="ms-2"> </p>
+  <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+  </svg>
+  </button>
+
+  <div #DropDown class="z-10 hidden bg-[#F3F4F6] divide-y divide-gray-300 rounded-lg shadow-sm w-44 dark:bg-gray-700 dark:divide-gray-600 absolute top-10" >
+      <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownInformdropdownAvatarNameButtonationButton">
+        <li>
+          <a routerLink="/setting"  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Settings</a>
+        </li>
+      </ul>
+      <div class="py-2">
+        <a role="button"  class="block px-4 py-2 text-sm text-[red] hover:underline dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign out</a>
+      </div>
+  </div>
+
+        </li>
+        }
+
+
+
+
+
+
+
+
+      </ul>
+
+    </div>
+  </div>
+</nav>

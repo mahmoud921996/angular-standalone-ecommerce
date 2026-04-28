@@ -1,0 +1,160 @@
+<section class="pt-24 pb-10">
+    <div class="container">
+        <div class="flex items-center justify-center">
+            <img src="images/freshcart-logo.svg" alt="register">
+
+        </div>
+        <h1 class="text-3xl text-center text-main font-semibold"> Register Now : </h1>
+        <form class="bg-slate-50 md:w-1/2 mx-auto mt-10 p-10 shadow-lg border" [formGroup]="registerForm" (ngSubmit)="submitRegisterForm()">
+            <div class="mb-3">
+                <label for="name" class="block mb-2 text-sm font-medium text-gray-900 "> User Name</label>
+                <input type="text" formControlName="name"  id="name"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  ">
+                @if (getControlName('name')?.errors && getControlName('name')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 " role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                          <ul class="mt-1.5 list-disc list-inside">
+              
+              
+                            @if(getControlName('name')?.getError('required') && getControlName('name')?.touched){
+                            <li>Name is required</li>
+                            }@else if (getControlName('name')?.getError('minlength') && getControlName('name')?.touched) {
+                            <li>    Name must be at least 3 characters</li>
+                            }@else if (getControlName('name')?.getError('maxlength') && getControlName('name')?.touched){
+                                <li>    Name must be at most 20 characters</li>
+
+                            }
+              
+              
+              
+              
+                          </ul>
+                        </div>
+                      </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label for="email" class="block mb-2 text-sm font-medium text-gray-900 "> Email</label>
+                <input type="email" formControlName="email" id="email"  
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  " >
+                @if (getControlName('email')?.errors && getControlName('email')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 " role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                          <ul class="mt-1.5 list-disc list-inside">
+              
+              
+                            @if(getControlName('email')?.getError('required') && getControlName('email')?.touched){
+                            <li>Email is required</li>
+                            }@else if (getControlName('email')?.getError('email') && getControlName('email')?.touched) {
+                            <li>    Email must be a valid Email</li>
+                            }
+              
+              
+              
+              
+                          </ul>
+                        </div>
+                      </div>
+                }
+           
+            </div>
+            <div class="mb-3">
+                <label for="password" class="block mb-2 text-sm font-medium text-gray-900 "> Password</label>
+                <input type="password" formControlName="password" id="password" 
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  "     >
+                @if (getControlName('password')?.errors && getControlName('password')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 "
+                    role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                      <ul class="mt-1.5 list-disc list-inside">
+        
+        
+                       @if(getControlName('password')?.getError('required') && getControlName('password')?.touched){
+                        <li>Password is required</li>
+                       }@else if (getControlName('password')?.getError('pattern') && getControlName('password')?.touched) {
+                        <li>Password must start with a letter and be at least 7 characters long. Only letters, numbers, and underscores are allowed.</li>
+        
+                       }
+        
+        
+        
+        
+                      </ul>
+                    </div>
+                  </div>
+                }
+        
+            </div>
+            <div class="mb-3">
+                <label for="rePassword" class="block mb-2 text-sm font-medium text-gray-900 "> confirm Password</label>
+                <input type="password" formControlName="rePassword" id="rePassword"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  " >
+                  @if (getControlName('rePassword')?.touched) {
+                    @if(getControlName('rePassword')?.getError('required')){
+                      <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 mt-2" role="alert">
+                        <ul class="mt-1.5 list-disc list-inside">
+                          <li>Confirm Password is required</li>
+                        </ul>
+                      </div>
+                    }
+                    @else if (registerForm.hasError('misMatch')) {
+                      <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 mt-2" role="alert">
+                        <ul class="mt-1.5 list-disc list-inside">
+                          <li>Confirm Password and Password are not the same.</li>
+                        </ul>
+                      </div>
+                    }
+                  }
+                  
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="block mb-2 text-sm font-medium text-gray-900 "> Phone</label>
+                <input type="text" formControlName="phone" id="phone" 
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5  " >
+                @if (getControlName('phone')?.errors && getControlName('phone')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50  mt-2 " role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                          <ul class="mt-1.5 list-disc list-inside">
+              
+              
+                            @if(getControlName('phone')?.getError('required') && getControlName('phone')?.touched){
+                            <li>phone is required</li>
+                            }@else if (getControlName('phone')?.getError('pattern') && getControlName('phone')?.touched) {
+                            <li>    phone not valid</li>
+                            }
+              
+              
+              
+              
+                          </ul>
+                        </div>
+                      </div>
+                }
+          
+            </div>
+            <div class="mb-3">
+                <button [disabled]="iscalingApi" type="submit" class="text-white bg-green-600 rounded-md  px-5 py-2.5 text-center">
+                    Sign up
+                    @if (iscalingApi) {
+                      <i class="fa fa-spin fa-spinner ms-2 mt-1"></i>
+                    }
+
+                </button>
+                @if(sussessRegister){
+                  <p class="bg-green-500 p-3 text-center text-white mt-2"> Susses </p>
+                
+                }
+                
+                @if(falidRegister){
+                  <p class="bg-red-500 p-3 text-center text-white mt-2"> {{falidRegister}} </p>
+                
+                }
+            </div>
+
+            </form>
+    </div>
+</section>

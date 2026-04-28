@@ -1,0 +1,47 @@
+<section class="pb-8 pt-36">
+    <div class="container">
+        <header class="featured__header relative mb-24">
+            <h3 class="text-3xl text-center font-bold text-[36px] text-secondary">
+                Featured Products
+            </h3>
+            <p class="absolute top-[200%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 p-40">
+                <i class="fa-solid fa-certificate text-[30px] text-main"></i>
+            </p>
+        </header>
+        <div class="input__search md:w-[50%] mx-auto relative my-5 z-50">
+            <input class="p-2 rounded-lg w-full"  [(ngModel)]="textSearch" type="text" placeholder="Search..."/>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 ">
+         
+            @if (router.url.includes('home')) {
+
+       
+            @for (product of allProducts.slice(0,12) | findProduct :textSearch; track $index) {
+                    <app-product-item [product]="product" [WishIds]="WishlistIds">
+
+                    </app-product-item>
+                }
+
+                @defer (on interaction(show)) {
+                    @for (product of allProducts.slice(12) | findProduct :textSearch; track $index) {
+                        <app-product-item [product]="product" [WishIds]="WishlistIds">
+    
+                        </app-product-item>
+                    }
+                }
+
+                @placeholder {
+                   <div class="flex justify-center mx-auto mt-4 w-full col-span-full">
+                    <button #show class="text-xl font-bold bg-main text-[white] p-4 rounded-lg">Show More</button>
+                   </div>
+                }
+            }@else if (router.url.includes('products')){
+                @for (product of allProducts | findProduct :textSearch; track product.id) {
+                    <app-product-item [product]="product" [WishIds]="WishlistIds">
+
+                    </app-product-item>
+                }
+            }
+        </div>
+    </div>
+</section>

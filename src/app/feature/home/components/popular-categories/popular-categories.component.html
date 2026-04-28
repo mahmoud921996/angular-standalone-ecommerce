@@ -1,0 +1,15 @@
+<section class="mt-6">
+    <h3 class="text-center font-extrabold text-[36px] pb-7">Popular Categories :</h3>
+    <owl-carousel-o [options]="customOptions">
+        @for (popularCategory of popularCategories; track $index) {
+                <ng-template carouselSlide [id]="popularCategory._id">
+                    <div class="rounded-lg hover:shadow-md hover:shadow-main transition-all duration-300 ease-in-out my-5">
+                        <div class="mx-5 rounded-lg overflow-hidden ">
+                          <img [src]="popularCategory.image" class="h-[300px] w-full object-cover" [alt]="popularCategory.name" [title]="popularCategory.name">
+                        </div>
+                        <h3 class="text-center text-sm font-bold text-main">{{popularCategory.name}}</h3>
+                      </div>
+                </ng-template>
+        }
+    </owl-carousel-o>
+</section>
